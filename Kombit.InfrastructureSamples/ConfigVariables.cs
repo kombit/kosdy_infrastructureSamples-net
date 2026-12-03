@@ -8,7 +8,7 @@ namespace Kombit.InfrastructureSamples {
 
 
         // Your Client Certificate (funktionscertifikat) 
-        public const string ClientCertificateThumbprint = "df1d9fc3c4021f3436bcf055d067c9c4bf916eeb"; // Insert your Client Certificate Thumbprint here, e.g. 3d69ddd9ec9bc99046f5b3637a9d7213385d9fbf
+        public const string ClientCertificateThumbprint = "EFF36BF2C32115ED1CE01B1072D5CA32E5AEF78C"; // Insert your Client Certificate Thumbprint here, e.g. 3d69ddd9ec9bc99046f5b3637a9d7213385d9fbf
         public const StoreLocation ClientCertificateStoreLocation = StoreLocation.CurrentUser; // Change if the certificate is stored in another location
         public const StoreName ClientCertificateStoreName = StoreName.My; // Change if the certificate is stored in another location
 
@@ -29,25 +29,25 @@ namespace Kombit.InfrastructureSamples {
 
         // Certificate variables 
         // The alias for the certificate to validate SP (Serviceplatformen) responses. The thumbprint and location is set in app.config.
-        public const string ServiceCertificateAlias = "SDI_EXTTEST_Sags-og-Dokindeks_1";
+        public const string ServiceCertificateAlias = "SDI_EXTTEST_Sags-og-Dokindeks_2";
 
         // The alias for the certificate to validate responses from Organisation. The thumbprint and location is set in app.config.
-        public const string ServiceCertificateAlias_ORG = "ORG_EXTTEST_Organisation_1";
+        public const string ServiceCertificateAlias_ORG = "ORG_EXTTEST_Organisation_2";
 
         // The alias for the certificate to validate responses from Klassifikation. The thumbprint and location is set in app.config.
         public const string ServiceCertificateAlias_KLA = "KLA_EXTTEST_Klassifikation_1";
 
         // The alias and thumbprint for the certificate to trust the STS.
         // Change only needed if you don't use the external test server for tokens.
-        public const string StsCertificateAlias = "ADG_EXTTEST_Adgangsstyring_1";
-        public const string StsCertificateThumbprint = "0aa7a193f18d095f7e2ce09d892178c9682b7924";
+        public const string StsCertificateAlias = "ADG_EXTTEST_Adgangsstyring_2";
+        public const string StsCertificateThumbprint = "3854E5C72A4D886B4E3F69EBF4D595103859738F";
         
         public const StoreLocation StsCertificateStoreLocation = StoreLocation.CurrentUser;
         public const StoreName StsCertificateStoreName = StoreName.My;
 
         // The STS issuer for token requests.
         // Change only needed if you don't use the external test server for tokens.
-        public const string StsIssuer = "https://adgangsstyring.eksterntest-stoettesystemerne.dk/";
+        public const string StsIssuer = "https://n2adgangsstyring.eksterntest-stoettesystemerne.dk/";
 
         // The endpoint of the STS (Secure Token Service).
         public const string StsEndpoint = StsIssuer + "runtime/services/kombittrust/14/certificatemixed";
