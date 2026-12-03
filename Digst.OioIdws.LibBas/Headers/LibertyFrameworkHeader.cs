@@ -14,7 +14,6 @@ namespace Digst.OioIdws.LibBas.Headers
         {
             Name = Common.Constants.LibBas.HeaderName;
             Namespace = Common.Constants.LibBas.HeaderNameSpace;
-            MustUnderstand = true; // Is set to true in the examples in [LIB-BAS]. However, not stated as either optional or mandatory.
         }
 
         public override bool MustUnderstand { get; }

@@ -28,7 +28,7 @@ namespace Digst.OioIdws.LibBas.Bindings
             transport.RequireClientCertificate = true;
 
             var encoding =
-                    new TextMessageEncodingBindingElement(MessageVersion.Soap11WSAddressing10, Encoding.UTF8);
+                    new TextMessageEncodingBindingElement(MessageVersion.Soap12WSAddressing10, Encoding.UTF8);
  
 
             // AlwaysToInitiator is required by the [LIB-BAS] profile. This specifies that the server certificate must be embedded in the response.

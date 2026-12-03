@@ -33,7 +33,7 @@ The code examples demonstrate how to use the following services and operations:
 ## 2. Prerequisites
 
 * .NET Framework 4.8
-* Visual Studio or similar
+* `MSBuild.exe` is required to build the solution. It is included with `Visual Studio Build Tools` and `Visual Studio` (Community, Professional, or Enterprise). 
 * Certificates (see 2.1)
 * Service agreements (see 2.2)
 
@@ -52,9 +52,33 @@ In order for the code examples to work, the following certificates are needed:
 * Klassifikation Certificate - Needed to verify responeses from Klassifikation
     * Included in this package - can also be downloaded from [Digitaliseringskataloget](https://docs.kombit.dk/loesning/adgangsstyring/certifikater)
 
-To install to certificates for Serviceplatformen and Secure Token Service:
+The certicates must be installed in `certmgr` on Windows or `Keychain Access` on Mac.
+In `certmgr` on Windows, you must install the following certificates under the following folders:
 
-* Run `/Certificates/install.bat` in a command promt
+Personal:
+* ADG_EXTTEST_Adgangsstyring_2
+* ORG_EXTTEST_Organisation_2
+* KLA_EXTTEST_Klassifikation_1
+* SDI_EXTTEST_Sags-og-Dokindeks_2
+* SP_EXTTEST_Signing_1
+* Your funktionscertifikat representing your it-system (You can test with STS_EXTTEST_Test-klient-29_2.p12)
+
+Trusted Root Certification Authorities:
+* Den Danske Stat OCES rod-CA
+
+The certificates must be installed in `Keychain Access` on Mac.
+In `Keychain Access` you must install the following certificates under the following:
+
+login:
+* ADG_EXTTEST_Adgangsstyring_2
+* ORG_EXTTEST_Organisation_2
+* KLA_EXTTEST_Klassifikation_1
+* SDI_EXTTEST_Sags-og-Dokindeks_2
+* SP_EXTTEST_Signing_1
+* Your funktionscertifikat representing your it-system (You can test with STS_EXTTEST_Test-klient-29_2.p12)
+
+System Roots:
+* Den Danske Stat OCES rod-CA
 
 #### 2.2 Service agreement
 
@@ -70,13 +94,18 @@ In order for the code examples to work, you will need service agreements which m
 
 **Verify that all required certificates are installed in Windows (see 2.1) and that you have a valid service agreement (see 2.2)**
 
-* Open the solution by opening the `Kombit.InfrastructureSamples.sln` solution file.
 * Open `ConfigVariables.cs` and modify the variables in the first section (Variables which MUST BE MODIFIED before running the code examples). You will need to set:
     * Thumbprint for you client certificate
     * UUID and name of your it-system in Fælleskommunalt Administrationssystem
     * CVR and name of the municipality (myndighed) that will be used to test
     * A randomly generated UUID which will be used for your test case
-* Go to Build Menu &rarr; Build Solution. This will create a `.exe` file in `\Kombit.InfrastructureSamples\Kombit.InfrastructureSamples\bin\Debug\`
+* For Visual Studio go to Build Menu &rarr; Build Solution. This will create a `.exe` file in `\Kombit.InfrastructureSamples\Kombit.InfrastructureSamples\bin\Debug\`
+
+If you are using a seperate IDE to Visual Studio, such as Visual Studio Code or similar, you can build the `.exe` file through Visual Studio Build Tools as follows:
+* Launch Visual Studio Developer Command prompt
+* Navigate to root folder and execute:
+`msbuild Kombit.InfrastructureSamples\Kombit.InfrastructureSamples.csproj /p:Configuration=Debug`
+This will create a `.exe` file in `\Kombit.InfrastructureSamples\Kombit.InfrastructureSamples\bin\Debug\`
 * Run the `Kombit.InfrastructureSamples.exe` file from the terminal and follow the instructions written in the console.
 
 ## 4. Code examples
